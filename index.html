@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akacha Mohamed Media</title>
+<style>
+body {
+  margin: 0;
+  font-family: "Tajawal", sans-serif;
+  background-color: #000;
+  color: #f4d03f;
+  scroll-behavior: smooth;
+}
+header {
+  background-color: #111;
+  padding: 20px 0;
+  text-align: center;
+  border-bottom: 2px solid #f4d03f;
+}
+header h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+nav {
+  background-color: #000;
+  text-align: center;
+  padding: 10px;
+  border-bottom: 1px solid #333;
+}
+nav a {
+  color: #f4d03f;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+nav a:hover {
+  color: white;
+}
+section {
+  padding: 40px 20px;
+  text-align: center;
+}
+h2 {
+  color: #f4d03f;
+  border-bottom: 2px solid #f4d03f;
+  display: inline-block;
+  padding-bottom: 5px;
+  margin-bottom: 20px;
+}
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.card {
+  background-color: #111;
+  border: 1px solid #f4d03f;
+  border-radius: 10px;
+  padding: 15px;
+  width: 280px;
+  box-shadow: 0 0 10px rgba(244, 208, 63, 0.2);
+  transition: transform 0.3s;
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.add-btn {
+  background-color: #f4d03f;
+  color: #000;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+.add-btn:hover {
+  background-color: #fff;
+}
+.editable {
+  cursor: pointer;
+}
+footer {
+  background-color: #111;
+  color: #f4d03f;
+  text-align: center;
+  padding: 15px;
+  border-top: 2px solid #f4d03f;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Akacha Mohamed Media</h1>
+  <p>الموقع الإعلامي لمؤسسة عكاشة محمد</p>
+</header>
+
+<nav>
+  <a href="#home">الرئيسية</a>
+  <a href="#news">الأخبار</a>
+  <a href="#dates">التواريخ المهمة</a>
+  <a href="#info">معلومات عامة</a>
+</nav>
+
+<section id="home">
+  <h2>مرحبًا بكم!</h2>
+  <p class="editable" onclick="passwordProtectedEditText(this)">مرحبًا بكم في موقع <strong>Akacha Mohamed Media</strong>، المنصة الإعلامية التي تنقل لكم كل جديد حول أنشطة وأخبار مؤسسة عكاشة محمد.</p>
+</section>
+
+<section id="news">
+  <h2>الأخبار الحديثة</h2>
+  <button class="add-btn" onclick="passwordProtectedAdd('news')">+ إضافة خبر</button>
+  <div class="card-container" id="news-container"></div>
+</section>
+
+<section id="dates">
+  <h2>التواريخ المهمة</h2>
+  <button class="add-btn" onclick="passwordProtectedAdd('dates')">+ إضافة تاريخ</button>
+  <div class="card-container" id="dates-container"></div>
+</section>
+
+<section id="info">
+  <h2>معلومات عامة</h2>
+  <button class="add-btn" onclick="passwordProtectedAdd('info')">+ إضافة معلومات</button>
+  <div class="card-container" id="info-container"></div>
+</section>
+
+<footer>
+  <p>© 2025 Akacha Mohamed Media — جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+// كلمة المرور
+const PASSWORD = "9";
+
+// التحقق من كلمة المرور
+function checkPassword() {
+  const input = prompt("أدخل كلمة المرور للمتابعة:");
+  return input === PASSWORD;
+}
+
+// حفظ البيانات في localStorage
+function saveData() {
+  const sections = ['news', 'dates', 'info'];
+  sections.forEach(sec => {
+    const container = document.getElementById(sec + '-container');
+    localStorage.setItem(sec, container.innerHTML);
+  });
+}
+
+// تحميل البيانات عند بدء الصفحة
+function loadData() {
+  const sections = ['news', 'dates', 'info'];
+  sections.forEach(sec => {
+    const saved = localStorage.getItem(sec);
+    if (saved) {
+      document.getElementById(sec + '-container').innerHTML = saved;
+    }
+  });
+}
+
+// تحرير النصوص
+function passwordProtectedEditText(element) {
+  if (checkPassword()) {
+    const newText = prompt("عدل النص:", element.innerHTML);
+    if (newText !== null) element.innerHTML = newText;
+    saveData();
+  } else {
+    alert("كلمة المرور غير صحيحة!");
+  }
+}
+
+// تحرير الصور
+function passwordProtectedEditImage(img) {
+  if (checkPassword()) {
+    const newURL = prompt("أدخل رابط الصورة الجديد:", img.src);
+    if (newURL) img.src = newURL;
+    saveData();
+  } else {
+    alert("كلمة المرور غير صحيحة!");
+  }
+}
+
+// إضافة بطاقة جديدة
+function passwordProtectedAdd(section) {
+  if (!checkPassword()) {
+    alert("كلمة المرور غير صحيحة!");
+    return;
+  }
+  const container = document.getElementById(section + '-container');
+  let cardHTML = '';
+  if(section === 'news'){
+    cardHTML = `<div class="card">
+      <img src="https://via.placeholder.com/300x200" alt="خبر" onclick="passwordProtectedEditImage(this)">
+      <h3 class="editable" onclick="passwordProtectedEditText(this)">عنوان الخبر</h3>
+      <p class="editable" onclick="passwordProtectedEditText(this)">نص الخبر هنا.</p>
+    </div>`;
+  } else if(section === 'dates'){
+    cardHTML = `<div class="card">
+      <h3 class="editable" onclick="passwordProtectedEditText(this)">تاريخ</h3>
+      <p class="editable" onclick="passwordProtectedEditText(this)">وصف الحدث.</p>
+    </div>`;
+  } else if(section === 'info'){
+    cardHTML = `<div class="card">
+      <h3 class="editable" onclick="passwordProtectedEditText(this)">عنوان</h3>
+      <p class="editable" onclick="passwordProtectedEditText(this)">نص المعلومات.</p>
+    </div>`;
+  }
+  container.insertAdjacentHTML('beforeend', cardHTML);
+  saveData();
+}
+
+// تحميل البيانات عند بدء الصفحة
+loadData();
+</script>
+
+</body>
+</html>
